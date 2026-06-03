@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Piñas y Limones del Golfo</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --carbon: #161616;
+  --carbon-deep: #0f0f0f;
+  --carbon-mid: #1e1e1e;
+  --carbon-light: #282828;
+  --carbon-lighter: #333;
+  --bronze: #b89548;
+  --bronze-bright: #caa85a;
+  --bronze-pale: #d4b87a;
+  --bronze-dark: #9a7a38;
+  --bronze-glow: rgba(184,149,72,.08);
+  --ivory: #ffffff;
+  --ivory-mid: #ffffff;
+  --ivory-dim: rgba(255,255,255,.7);
+  --ivory-ghost: rgba(232,232,228,.08);
+  --ivory-hint: rgba(232,232,228,.04);
+  --green-subtle: #6a7d52;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'DM Sans', system-ui, sans-serif;
+  --ease: cubic-bezier(.22,1,.36,1);
+  --max-w: 1200px;
+  --pad: clamp(80px,10vw,140px) clamp(20px,5vw,64px);
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{font-family:var(--sans);color:var(--ivory);background:var(--carbon);overflow-x:hidden;line-height:1.6}
+img{display:block;max-width:100%}
+a{text-decoration:none;color:inherit}
+
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal-left{opacity:0;transform:translateX(-50px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal-right{opacity:0;transform:translateX(50px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal-scale{opacity:0;transform:scale(.9);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.visible,.reveal-left.visible,.reveal-right.visible,.reveal-scale.visible{opacity:1;transform:none}
+
+.section-tag{
+  font-size:.68rem;font-weight:600;letter-spacing:3.5px;text-transform:uppercase;
+  color:rgba(255,255,255,.72);margin-bottom:14px;display:inline-flex;align-items:center;gap:12px;
+}
+.section-tag::before{content:'';width:24px;height:1px;background:rgba(255,255,255,.5)}
+.section-title{
+  font-family:var(--serif);font-weight:600;font-size:clamp(1.8rem,3.6vw,2.6rem);
+  line-height:1.15;margin-bottom:18px;color:var(--ivory);
+}
+.section-title .bronze{color:var(--bronze)}
+.section-title em{font-style:italic;color:var(--ivory-mid)}
+.section-desc{font-size:.95rem;color:rgba(255,255,255,.78);line-height:1.8;max-width:600px}
+
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  padding:20px clamp(20px,5vw,64px);display:flex;align-items:center;justify-content:space-between;
+  transition:all .5s var(--ease);
+}
+nav.scrolled{background:rgba(15,15,15,.95);backdrop-filter:blur(20px);padding-top:14px;padding-bottom:14px;border-bottom:1px solid var(--ivory-hint)}
+.nav-brand{display:flex;align-items:center;gap:14px}
+.nav-logo{width:42px;height:42px;border-radius:8px;object-fit:cover;border:1px solid rgba(184,149,72,.15);transition:transform .4s var(--ease)}
+.nav-brand:hover .nav-logo{transform:rotate(-3deg) scale(1.05)}
+.nav-brand-text{font-family:var(--serif);font-weight:600;font-size:1.05rem;color:var(--bronze);line-height:1.2;letter-spacing:.2px}
+.nav-brand-sub{font-size:.55rem;color:rgba(255,255,255,.7);letter-spacing:2.5px;text-transform:uppercase;margin-top:1px}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{color:rgba(255,255,255,.78);font-size:.72rem;font-weight:500;letter-spacing:1.8px;text-transform:uppercase;padding:6px 0;position:relative;transition:color .3s}
+.nav-links a::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:1px;background:var(--bronze);transition:width .5s var(--ease)}
+.nav-links a:hover{color:var(--ivory)}
+.nav-links a:hover::after{width:100%}
+.nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:8px;z-index:1001;flex-direction:column;gap:5px}
+.nav-toggle span{display:block;width:22px;height:1.5px;background:var(--bronze);border-radius:2px;transition:all .35s ease}
+
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:var(--carbon-deep)}
+.hero-lines{position:absolute;inset:0;opacity:.015;background-image:repeating-linear-gradient(90deg,rgba(232,232,228,.5) 0px,transparent 1px,transparent 90px)}
+.hero-accent{position:absolute;top:0;left:50%;width:1px;height:100px;background:linear-gradient(to bottom,var(--bronze-dark),transparent);opacity:.2}
+.hero-content{text-align:center;z-index:2;padding:0 24px;max-width:860px}
+.hero-logo{width:72px;height:72px;border-radius:14px;object-fit:cover;margin:0 auto 28px;border:1px solid rgba(184,149,72,.12);opacity:.9}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:12px;font-size:.62rem;font-weight:600;
+  letter-spacing:3.5px;text-transform:uppercase;color:rgba(255,255,255,.7);
+  margin-bottom:28px;opacity:0;animation:fadeUp .8s var(--ease) .4s forwards;
+}
+.hero-eyebrow::before,.hero-eyebrow::after{content:'';width:28px;height:1px;background:rgba(232,232,228,.1)}
+.hero h1{
+  font-family:var(--serif);font-weight:600;font-size:clamp(2.4rem,5.5vw,4.2rem);
+  line-height:1.1;color:var(--ivory);margin-bottom:24px;
+  opacity:0;animation:fadeUp 1s var(--ease) .6s forwards;
+}
+.hero h1 em{color:var(--bronze);font-style:italic}
+.hero-desc{
+  font-size:clamp(.9rem,1.4vw,1.05rem);color:rgba(255,255,255,.7);line-height:1.85;
+  max-width:560px;margin:0 auto 40px;
+  opacity:0;animation:fadeUp 1s var(--ease) .8s forwards;
+}
+.hero-ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;opacity:0;animation:fadeUp 1s var(--ease) 1s forwards}
+.btn-ivory{
+  display:inline-flex;align-items:center;gap:10px;padding:15px 34px;border-radius:3px;
+  background:var(--ivory);color:var(--carbon);font-weight:700;font-size:.8rem;
+  letter-spacing:1px;text-transform:uppercase;border:none;cursor:pointer;font-family:var(--sans);
+  transition:all .4s var(--ease);
+}
+.btn-ivory:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(232,232,228,.1)}
+.btn-outline{
+  display:inline-flex;align-items:center;gap:10px;padding:15px 34px;border-radius:3px;
+  background:transparent;border:1px solid rgba(232,232,228,.06);color:rgba(255,255,255,.78);
+  font-weight:600;font-size:.8rem;letter-spacing:1px;text-transform:uppercase;cursor:pointer;
+  font-family:var(--sans);transition:all .4s ease;
+}
+.btn-outline:hover{border-color:var(--bronze-dark);color:var(--bronze)}
+.hero-scroll{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0;animation:fadeIn 1s ease 2.2s forwards}
+.hero-scroll .line{width:1px;height:40px;background:linear-gradient(to bottom,rgba(184,149,72,.3),transparent)}
+.hero-scroll span{font-size:.55rem;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.5)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(35px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+.stats-bar{display:grid;grid-template-columns:repeat(3,1fr);background:var(--carbon-deep);border-top:1px solid var(--ivory-hint);border-bottom:1px solid var(--ivory-hint)}
+.stat-item{padding:40px 20px;text-align:center;border-right:1px solid var(--ivory-hint);transition:background .4s}
+.stat-item:last-child{border-right:none}
+.stat-item:hover{background:var(--bronze-glow)}
+.stat-number{font-family:var(--serif);font-size:clamp(1.8rem,3vw,2.4rem);font-weight:600;color:var(--bronze);opacity:0;transition:opacity .6s}
+.stat-number.visible{opacity:1}
+.stat-label{color:rgba(255,255,255,.6);font-size:.68rem;margin-top:6px;letter-spacing:2px;text-transform:uppercase;font-weight:500}
+
+.certifications{padding:var(--pad);position:relative;overflow:hidden}
+.cert-header{text-align:center;margin-bottom:56px}
+.cert-header .section-desc{margin:0 auto}
+.cert-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:940px;margin:0 auto}
+.cert-card{
+  background:var(--carbon-mid);border-radius:14px;padding:40px 36px;
+  border:1px solid var(--ivory-hint);position:relative;overflow:hidden;
+  transition:all .5s var(--ease);
+}
+.cert-card:hover{transform:translateY(-4px);border-color:rgba(184,149,72,.1);box-shadow:0 16px 48px rgba(0,0,0,.3)}
+.cert-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--bronze-dark);opacity:.3;transition:opacity .4s}
+.cert-card:hover::before{opacity:.7}
+.cert-icon{width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;background:var(--bronze-glow);border:1px solid rgba(184,149,72,.08)}
+.cert-icon svg{width:22px;height:22px}
+.cert-badge{display:inline-block;padding:4px 12px;border-radius:3px;font-size:.6rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:14px;background:rgba(184,149,72,.06);color:var(--bronze-dark)}
+.cert-card h3{font-family:var(--serif);font-size:1.3rem;font-weight:600;color:var(--ivory);margin-bottom:10px;line-height:1.3}
+.cert-card p{color:rgba(255,255,255,.78);line-height:1.8;font-size:.9rem}
+.cert-detail{margin-top:18px;display:flex;flex-direction:column;gap:8px}
+.cert-detail-item{display:flex;align-items:center;gap:8px;font-size:.82rem;color:rgba(255,255,255,.78)}
+.cert-detail-item svg{width:14px;height:14px;flex-shrink:0;stroke:var(--bronze-dark)}
+
+.about{padding:var(--pad);display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;max-width:var(--max-w);margin:0 auto}
+.about-visual{position:relative;border-radius:16px;overflow:hidden;height:480px}
+.about-visual img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.about-visual:hover img{transform:scale(1.03)}
+.about-badge{position:absolute;bottom:20px;left:20px;background:rgba(15,15,15,.85);backdrop-filter:blur(10px);padding:12px 18px;border-radius:8px;border:1px solid rgba(184,149,72,.1);display:flex;align-items:center;gap:10px}
+.about-badge span{font-size:1.2rem}
+.about-badge strong{color:var(--bronze);font-size:.82rem;display:block}
+.about-badge small{color:rgba(255,255,255,.78);font-size:.68rem}
+.about-text p{font-size:.95rem;color:rgba(255,255,255,.78);line-height:1.85;margin-bottom:14px}
+.about-feats{display:flex;flex-direction:column;gap:12px;margin-top:28px}
+.about-feat{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:10px;border:1px solid var(--ivory-hint);transition:all .35s ease}
+.about-feat:hover{border-color:rgba(184,149,72,.1);transform:translateX(4px)}
+.about-feat-icon{width:38px;height:38px;border-radius:8px;background:var(--carbon-light);display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0}
+.about-feat-text{font-weight:600;font-size:.85rem;color:rgba(255,255,255,.78)}
+
+.process{padding:var(--pad);border-top:1px solid var(--ivory-hint);border-bottom:1px solid var(--ivory-hint)}
+.process-header{text-align:center;margin-bottom:64px;max-width:var(--max-w);margin-left:auto;margin-right:auto;margin-bottom:64px}
+.process-header .section-desc{margin:0 auto}
+.process-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;max-width:var(--max-w);margin:0 auto}
+.process-step{
+  text-align:center;padding:36px 20px;border-radius:14px;
+  background:var(--carbon-mid);border:1px solid var(--ivory-hint);
+  transition:all .5s var(--ease);position:relative;
+}
+.process-step:hover{border-color:rgba(184,149,72,.08);transform:translateY(-4px);box-shadow:0 12px 36px rgba(0,0,0,.25)}
+.step-num{font-family:var(--serif);font-size:2rem;font-weight:600;color:var(--bronze);opacity:.15;margin-bottom:12px;transition:opacity .4s}
+.process-step:hover .step-num{opacity:.3}
+.step-icon{font-size:1.6rem;margin-bottom:12px;display:block}
+.process-step h4{font-family:var(--serif);font-size:1rem;font-weight:600;color:var(--ivory);margin-bottom:8px}
+.process-step p{color:rgba(255,255,255,.72);font-size:.82rem;line-height:1.7}
+
+.origin{padding:var(--pad);max-width:var(--max-w);margin:0 auto}
+.origin-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.origin-text p{font-size:.95rem;color:rgba(255,255,255,.78);line-height:1.85;margin-bottom:14px}
+.origin-highlights{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+.origin-hl{padding:18px;border-radius:10px;border:1px solid var(--ivory-hint);transition:all .35s}
+.origin-hl:hover{border-color:rgba(184,149,72,.08)}
+.origin-hl-icon{font-size:1.2rem;margin-bottom:8px;display:block}
+.origin-hl h5{font-family:var(--serif);font-size:.92rem;font-weight:600;color:var(--ivory);margin-bottom:4px}
+.origin-hl p{font-size:.78rem;color:rgba(255,255,255,.72);line-height:1.6}
+.origin-visual{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px;height:480px}
+.origin-img{border-radius:12px;overflow:hidden}
+.origin-img:first-child{grid-row:span 2}
+.origin-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.origin-img:hover img{transform:scale(1.04)}
+
+.mv-section{padding:var(--pad);border-top:1px solid var(--ivory-hint)}
+.mv-header{text-align:center;margin-bottom:48px;max-width:var(--max-w);margin-left:auto;margin-right:auto;margin-bottom:48px}
+.mv-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:940px;margin:0 auto}
+.mv-card{padding:40px 36px;border-radius:14px;background:var(--carbon-mid);border:1px solid var(--ivory-hint);transition:all .5s var(--ease);position:relative;overflow:hidden}
+.mv-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.mv-accent{position:absolute;top:0;left:0;width:2px;height:0;background:var(--bronze-dark);transition:height .6s var(--ease)}
+.mv-card:hover .mv-accent{height:100%}
+.mv-icon{font-size:1.3rem;margin-bottom:18px;display:block}
+.mv-card h3{font-family:var(--serif);font-size:1.3rem;font-weight:600;color:var(--ivory);margin-bottom:10px}
+.mv-card p{color:rgba(255,255,255,.78);line-height:1.85;font-size:.9rem}
+
+.values{padding:var(--pad)}
+.values-header{text-align:center;margin-bottom:48px;max-width:var(--max-w);margin-left:auto;margin-right:auto;margin-bottom:48px}
+.values-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:var(--max-w);margin:0 auto}
+.value-card{padding:30px 20px;border-radius:12px;text-align:center;border:1px solid var(--ivory-hint);transition:all .5s var(--ease)}
+.value-card:hover{border-color:rgba(184,149,72,.08);transform:translateY(-3px)}
+.value-emoji{font-size:1.5rem;margin-bottom:10px;display:block;transition:transform .4s}
+.value-card:hover .value-emoji{transform:scale(1.1)}
+.value-card h4{font-family:var(--serif);font-size:.9rem;font-weight:600;color:var(--ivory);margin-bottom:6px}
+.value-card p{color:rgba(255,255,255,.7);font-size:.78rem;line-height:1.6}
+
+.gallery{padding:var(--pad);border-top:1px solid var(--ivory-hint)}
+.gallery-header{text-align:center;margin-bottom:48px;max-width:var(--max-w);margin-left:auto;margin-right:auto;margin-bottom:48px}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:auto auto;gap:16px;max-width:1080px;margin:0 auto}
+.gallery-card{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:4/3;cursor:pointer}
+.gallery-card.tall{grid-row:span 2;aspect-ratio:auto}
+.gallery-card img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.gallery-card:hover img{transform:scale(1.05)}
+.gallery-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(15,15,15,.7),transparent 50%);display:flex;align-items:flex-end;padding:18px;opacity:0;transition:opacity .4s}
+.gallery-card:hover .gallery-overlay{opacity:1}
+.gallery-overlay span{color:var(--ivory);font-size:.8rem;font-weight:600}
+.video-box{margin-top:32px;border-radius:12px;overflow:hidden;position:relative;aspect-ratio:16/9;max-width:880px;margin-left:auto;margin-right:auto;background:var(--carbon-deep);display:flex;align-items:center;justify-content:center;cursor:pointer;border:1px solid var(--ivory-hint);transition:border-color .4s}
+.video-box:hover{border-color:rgba(184,149,72,.12)}
+.video-box img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;opacity:.4}
+.play-btn{width:68px;height:68px;border-radius:50%;background:rgba(184,149,72,.12);border:1.5px solid var(--bronze-dark);display:flex;align-items:center;justify-content:center;position:relative;z-index:2;transition:transform .3s}
+.video-box:hover .play-btn{transform:scale(1.08)}
+.play-btn svg{width:22px;height:22px;fill:var(--bronze);margin-left:3px}
+
+.contact{padding:var(--pad);display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;max-width:var(--max-w);margin:0 auto;border-top:1px solid var(--ivory-hint)}
+.contact-info h2{font-family:var(--serif);font-weight:600;font-size:2rem;margin-bottom:14px;line-height:1.15;color:var(--ivory)}
+.contact-info>p{color:rgba(255,255,255,.78);font-size:.95rem;line-height:1.8;margin-bottom:32px}
+.contact-detail{display:flex;align-items:flex-start;gap:14px;margin-bottom:20px}
+.contact-icon{width:42px;height:42px;border-radius:10px;background:var(--carbon-light);display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0}
+.contact-detail h4{font-size:.62rem;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:3px}
+.contact-detail p,.contact-detail a{font-weight:600;font-size:.9rem;color:var(--ivory);transition:color .3s}
+.contact-detail a:hover{color:var(--bronze)}
+
+.contact-form{background:var(--carbon-mid);border-radius:16px;padding:36px;border:1px solid var(--ivory-hint)}
+.contact-form h3{font-family:var(--serif);font-size:1.2rem;font-weight:600;margin-bottom:24px;color:var(--ivory)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-size:.62rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:6px}
+.form-group input,.form-group textarea{
+  width:100%;padding:13px 14px;border:1px solid var(--ivory-hint);border-radius:6px;
+  font-family:var(--sans);font-size:.88rem;background:var(--carbon);color:var(--ivory);
+  transition:all .3s ease;outline:none;
+}
+.form-group input:focus,.form-group textarea:focus{border-color:rgba(184,149,72,.2);box-shadow:0 0 0 3px rgba(184,149,72,.04)}
+.form-group textarea{resize:vertical;min-height:90px}
+.submit-btn{
+  width:100%;padding:14px;border:none;border-radius:6px;
+  background:var(--ivory);color:var(--carbon);font-family:var(--sans);
+  font-size:.82rem;font-weight:700;letter-spacing:1.5px;cursor:pointer;
+  transition:all .4s ease;text-transform:uppercase;
+}
+.submit-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(232,232,228,.08)}
+
+footer{background:var(--carbon-deep);padding:48px clamp(20px,5vw,64px) 24px;border-top:1px solid var(--ivory-hint)}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;max-width:var(--max-w);margin:0 auto 36px}
+.footer-logo-row{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.footer-logo-row img{width:32px;height:32px;border-radius:6px;object-fit:cover}
+.footer-logo-row span{font-family:var(--serif);font-weight:600;font-size:.95rem;color:var(--bronze)}
+.footer-brand p{font-size:.82rem;line-height:1.7;color:rgba(255,255,255,.7);max-width:320px}
+.footer-col h5{color:rgba(255,255,255,.72);font-size:.62rem;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:16px;font-weight:700}
+.footer-col a{display:block;font-size:.82rem;color:rgba(255,255,255,.7);margin-bottom:10px;transition:color .3s}
+.footer-col a:hover{color:var(--bronze)}
+.footer-bottom{border-top:1px solid var(--ivory-hint);padding-top:20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;max-width:var(--max-w);margin:0 auto}
+.footer-bottom span{color:rgba(255,255,255,.5);font-size:.72rem}
+.footer-socials{display:flex;gap:8px}
+.footer-socials a{width:34px;height:34px;border-radius:6px;border:1px solid var(--ivory-hint);display:flex;align-items:center;justify-content:center;transition:all .3s}
+.footer-socials a:hover{border-color:var(--bronze-dark);background:rgba(184,149,72,.06)}
+.footer-socials a svg{width:14px;height:14px;fill:rgba(255,255,255,.72)}
+.footer-socials a:hover svg{fill:var(--bronze)}
+
+.fab-top{
+  position:fixed;bottom:24px;right:24px;z-index:900;width:46px;height:46px;border-radius:50%;
+  background:var(--ivory);display:flex;align-items:center;justify-content:center;font-size:1.1rem;
+  box-shadow:0 4px 20px rgba(0,0,0,.3);cursor:pointer;transition:all .4s ease;
+  opacity:0;pointer-events:none;
+}
+.fab-top.visible{opacity:1;pointer-events:auto}
+.fab-top:hover{transform:scale(1.1)}
+
+@media(max-width:1024px){
+  .about,.origin-grid,.contact{grid-template-columns:1fr;gap:48px}
+  .about-visual,.origin-visual{height:360px}
+  .cert-grid,.mv-grid{grid-template-columns:1fr}
+  .process-steps{grid-template-columns:repeat(2,1fr)}
+  .footer-top{grid-template-columns:1fr}
+  .values-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:768px){
+  nav{padding:14px 20px}
+  .nav-links{display:none;position:fixed;inset:0;background:rgba(15,15,15,.98);backdrop-filter:blur(20px);flex-direction:column;align-items:center;justify-content:center;gap:24px;z-index:999}
+  .nav-links.open{display:flex}
+  .nav-links.open a{font-size:1rem}
+  .nav-toggle{display:flex}
+  .nav-toggle.active span:nth-child(1){transform:rotate(45deg) translate(4px,5px)}
+  .nav-toggle.active span:nth-child(2){opacity:0}
+  .nav-toggle.active span:nth-child(3){transform:rotate(-45deg) translate(4px,-5px)}
+  .stats-bar{grid-template-columns:repeat(2,1fr)}
+  .process-steps{grid-template-columns:1fr}
+  .gallery-grid{grid-template-columns:1fr 1fr}
+  .gallery-card.tall{grid-row:span 1;aspect-ratio:4/3}
+  .origin-visual{grid-template-columns:1fr;height:auto}
+  .origin-highlights{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  .values-grid{grid-template-columns:1fr}
+  .gallery-grid{grid-template-columns:1fr}
+  .stats-bar{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="#hero" class="nav-brand">
+    <img class="nav-logo" id="navLogoImg" alt="Logo">
+    <div>
+      <div class="nav-brand-text">Piñas y Limones del Golfo</div>
+      <div class="nav-brand-sub">SPR de RL de CV</div>
+    </div>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#certifications">Certificaciones</a></li>
+    <li><a href="#about">Nosotros</a></li>
+    <li><a href="#process">Empaque</a></li>
+    <li><a href="#origin">Origen</a></li>
+    <li><a href="#gallery">Galería</a></li>
+    <li><a href="#contact">Contacto</a></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle" aria-label="Menú"><span></span><span></span><span></span></button>
+</nav>
+
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-accent"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Isla, Veracruz · México</div>
+    <h1>Piñas y Limones<br><em>del Golfo</em></h1>
+    <p class="hero-desc">Empaque y exportación con estándares internacionales de inocuidad. Procesos certificados GLOBAL G.A.P. y equipo capacitado en Lean Six Sigma.</p>
+    <div class="hero-ctas">
+      <a href="#certifications" class="btn-ivory">
+        Certificaciones
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+      <a href="#process" class="btn-outline">Ver Proceso</a>
+    </div>
+  </div>
+  <div class="hero-scroll"><div class="line">
+</section>
+
+<div class="stats-bar" id="stats">
+  <div class="stat-item"><div class="stat-number" data-target="100" data-suffix="%">0</div><div class="stat-label">Calidad garantizada</div></div>
+  <div class="stat-item"><div class="stat-number" data-target="1000" data-suffix="+">0</div><div class="stat-label">Hectáreas productivas</div></div>
+  <div class="stat-item"><div class="stat-number" data-target="365">0</div><div class="stat-label">Días de operación</div></div>
+</div>
+
+<section class="certifications" id="certifications">
+  <div class="cert-header reveal">
+    <div class="section-tag">Estándares Internacionales</div>
+    <h2 class="section-title">Certificaciones y <span class="bronze">calidad</span> garantizada</h2>
+    <p class="section-desc" style="margin:0 auto">Nuestro compromiso con la excelencia se respalda con certificaciones internacionales que avalan la seguridad, trazabilidad e inocuidad de cada fruta que empacamos.</p>
+  </div>
+  <div class="cert-grid">
+    <div class="cert-card reveal-left" style="transition-delay:.1s">
+      <div class="cert-icon"><svg viewBox="0 0 24 24" fill="none" stroke="var(--bronze)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+      <div class="cert-badge">Certificación Internacional</div>
+      <h3>GLOBALG.A.P. Versión 6.0 GFS</h3>
+      <p>Contamos con la certificación GLOBALG.A.P. versión 6.0 GFS lograda en 2025. Este estándar internacional garantiza que nuestras prácticas agrícolas y de empaque cumplen con los más altos requisitos de seguridad alimentaria y trazabilidad.</p>
+      <div class="cert-detail">
+        <div class="cert-detail-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span>Octubre 2022 · Lograda 2025</span></div>
+        <div class="cert-detail-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>Cumplimiento internacional</span></div>
+      </div>
+    </div>
+    <div class="cert-card reveal-right" style="transition-delay:.2s">
+      <div class="cert-icon"><svg viewBox="0 0 24 24" fill="none" stroke="var(--green-subtle)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+      <div class="cert-badge">Capacitación Técnica</div>
+      <h3>Lean Six Sigma — Yellow Belt</h3>
+      <p>Nuestro personal de supervisión cuenta con certificación Yellow Belt en Lean Six Sigma, garantizando procesos de empaque optimizados, reducción sistemática de desperdicios y eficiencia operativa superior.</p>
+      <div class="cert-detail">
+        <div class="cert-detail-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Supervisores certificados</span></div>
+        <div class="cert-detail-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span>Eficiencia operativa medible</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-visual reveal-left">
+    <img src="https://images.unsplash.com/photo-1589606663474-4204d2bde498?w=800&q=80" alt="Campos de piña" crossorigin="anonymous">
+    <div class="about-badge">
+      <span>🍍</span>
+      <div><strong>Piña de la más alta calidad</strong><small>Isla, Veracruz</small></div>
+    </div>
+  </div>
+  <div class="about-text reveal-right">
+    <div class="section-tag">Quiénes Somos</div>
+    <h2 class="section-title">Pasión por la fruta,<br>compromiso con la <span class="bronze">excelencia</span></h2>
+    <p>Piñas y Limones del Golfo SPR de RL de CV es una empresa dedicada al empaque, procesamiento y exportación de piña de la más alta calidad, tanto para el mercado nacional como internacional.</p>
+    <p>Contamos con un equipo comprometido con el orden, respeto y mejora continua, asegurando una experiencia confiable, segura e inocua en todos nuestros procesos.</p>
+    <div class="about-feats">
+      <div class="about-feat"><div class="about-feat-icon">🏭</div><span class="about-feat-text">Procesos de empaque de alta inocuidad</span></div>
+      <div class="about-feat"><div class="about-feat-icon">🌎</div><span class="about-feat-text">Exportación y comercialización internacional</span></div>
+      <div class="about-feat"><div class="about-feat-icon">🌿</div><span class="about-feat-text">Prácticas sustentables y protección ambiental</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="process">
+  <div class="process-header reveal">
+    <div class="section-tag">Proceso de Empacado</div>
+    <h2 class="section-title">Del campo a la caja:<br><span class="bronze">excelencia</span> en cada paso</h2>
+    <p class="section-desc" style="margin:0 auto">Un desglose de nuestro proceso de empaque, diseñado bajo estándares de clase mundial.</p>
+  </div>
+  <div class="process-steps">
+    <div class="process-step reveal-scale" style="transition-delay:.05s"><div class="step-num"></div><span class="step-icon">🚛</span><h4>Recepción</h4><p>La fruta llega del campo. Se verifica calidad inicial, se registra el lote y se realiza el pesaje.</p></div>
+    <div class="process-step reveal-scale" style="transition-delay:.15s"><div class="step-num"></div><span class="step-icon">🔍</span><h4>Selección</h4><p>Cada pieza se inspecciona individualmente. Se clasifica por tamaño, madurez y calidad visual.</p></div>
+    <div class="process-step reveal-scale" style="transition-delay:.25s"><div class="step-num"></div><span class="step-icon">🧼</span><h4>Lavado</h4><p>Lavado con agua potable tratada y aplicación de cera de grado alimenticio para preservar frescura.</p></div>
+    <div class="process-step reveal-scale" style="transition-delay:.35s"><div class="step-num"></div><span class="step-icon">📦</span><h4>Empacado</h4><p>Empaque en cajas con especificaciones del cliente. Etiquetado con trazabilidad y transporte refrigerado.</p></div>
+  </div>
+</section>
+
+<section class="origin" id="origin">
+  <div class="origin-grid">
+    <div class="origin-text reveal-left">
+      <div class="section-tag">Origen</div>
+      <h2 class="section-title">Campo y <em>cosecha</em>:<br>donde todo comienza</h2>
+      <p>Nuestras piñas crecen en las fértiles tierras de Cd.Isla, Veracruz. El clima tropical ideal y el suelo rico en nutrientes producen fruta de sabor excepcional.</p>
+      <p>Cada etapa del cultivo — desde la siembra hasta el corte — se realiza con cuidado artesanal y supervisión técnica.</p>
+      <div class="origin-highlights">
+        <div class="origin-hl reveal-scale" style="transition-delay:.1s"><span class="origin-hl-icon">🌱</span><h5>Cultivo Tecnificado</h5><p>Prácticas agrícolas modernas con supervisión continua.</p></div>
+        <div class="origin-hl reveal-scale" style="transition-delay:.2s"><span class="origin-hl-icon">☀️</span><h5>Clima Óptimo</h5><p>Condiciones tropicales ideales 365 días del año.</p></div>
+        <div class="origin-hl reveal-scale" style="transition-delay:.3s"><span class="origin-hl-icon">🪓</span><h5>Corte Selectivo</h5><p>Cosecha manual en el punto óptimo de madurez.</p></div>
+        <div class="origin-hl reveal-scale" style="transition-delay:.4s"><span class="origin-hl-icon">🔬</span><h5>Control de Calidad</h5><p>Inspección en campo antes de transportar al empaque.</p></div>
+      </div>
+    </div>
+    <div class="origin-visual reveal-right">
+      <div class="origin-img"><img src="https://images.unsplash.com/photo-1490885578174-acda8905c2c6?w=600&q=80" alt="Campo" crossorigin="anonymous"></div>
+      <div class="origin-img"><img src="https://images.unsplash.com/photo-1550258987-190a2d41a8ba?w=400&q=80" alt="Piña" crossorigin="anonymous"></div>
+      <div class="origin-img"><img src="https://images.unsplash.com/photo-1587883012610-e3df17d1c63a?w=400&q=80" alt="Cosecha" crossorigin="anonymous"></div>
+    </div>
+  </div>
+</section>
+
+<section class="mv-section" id="mision">
+  <div class="mv-header reveal">
+    <div class="section-tag">Nuestra Esencia</div>
+    <h2 class="section-title">Lo que nos <em>impulsa</em> cada día</h2>
+  </div>
+  <div class="mv-grid">
+    <div class="mv-card reveal-left" style="transition-delay:.1s"><div class="mv-accent"></div><div class="mv-icon">🎯</div><h3>Misión</h3><p>Ofrecer los estándares de calidad más altos en el mercado al mejor precio, brindando una experiencia confiable, segura e inocua en procesos de piña , mediante un equipo comprometido en el orden, respeto y mejora continua.</p></div>
+    <div class="mv-card reveal-right" style="transition-delay:.2s"><div class="mv-accent"></div><div class="mv-icon">🔭</div><h3>Visión</h3><p>Posicionarnos como una empresa líder e innovadora en procesos de empaque y comercialización de piña de alta calidad en el mercado nacional e internacional.</p></div>
+  </div>
+</section>
+
+<section class="values" id="valores">
+  <div class="values-header reveal">
+    <div class="section-tag">Nuestros Pilares</div>
+    <h2 class="section-title">Valores que nos <span class="bronze">definen</span></h2>
+  </div>
+  <div class="values-grid">
+    <div class="value-card reveal-scale" style="transition-delay:.05s"><span class="value-emoji">💎</span><h4>Honestidad</h4><p>Transparencia y ética en cada relación y proceso.</p></div>
+    <div class="value-card reveal-scale" style="transition-delay:.1s"><span class="value-emoji">✊</span><h4>Responsabilidad</h4><p>Compromiso ante nuestras obligaciones.</p></div>
+    <div class="value-card reveal-scale" style="transition-delay:.15s"><span class="value-emoji">📐</span><h4>Disciplina</h4><p>Orden y constancia como base de excelencia.</p></div>
+    <div class="value-card reveal-scale" style="transition-delay:.2s"><span class="value-emoji">🤝</span><h4>Trabajo en equipo</h4><p>Unidos somos más fuertes.</p></div>
+    <div class="value-card reveal-scale" style="transition-delay:.25s"><span class="value-emoji">🚀</span><h4>Competitividad</h4><p>Nos exigimos para liderar en el mercado.</p></div>
+    <div class="value-card reveal-scale" style="transition-delay:.3s"><span class="value-emoji">💡</span><h4>Creatividad</h4><p>Ideas frescas para resolver retos con ingenio.</p></div>
+    <div class="value-card reveal-scale" style="transition-delay:.35s"><span class="value-emoji">⚡</span><h4>Innovación</h4><p>Tecnificamos el campo e innovamos procesos.</p></div>
+    <div class="value-card reveal-scale" style="transition-delay:.4s"><span class="value-emoji">🌍</span><h4>Proteccionismo Ambiental</h4><p>Cuidamos la tierra que nos da sustento.</p></div>
+  </div>
+</section>
+
+<section class="gallery" id="gallery">
+  <div class="gallery-header reveal">
+    <div class="section-tag">Galería Multimedia</div>
+    <h2 class="section-title">Nuestra fruta en <span class="bronze">imágenes</span></h2>
+    <p class="section-desc" style="margin:0 auto">Desde el campo hasta el embarque: un vistazo a la operación y calidad que nos distingue.</p>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-card tall reveal-scale" style="transition-delay:.05s"><img src="https://images.unsplash.com/photo-1550258987-190a2d41a8ba?w=600&q=80" alt="Piña premium" crossorigin="anonymous"><div class="gallery-overlay"><span>Piña de exportación</span></div></div>
+    <div class="gallery-card reveal-scale" style="transition-delay:.1s"><img src="https://images.unsplash.com/photo-1589606663474-4204d2bde498?w=500&q=80" alt="Campos" crossorigin="anonymous"><div class="gallery-overlay"><span>Campos en Veracruz</span></div></div>
+    <div class="gallery-card reveal-scale" style="transition-delay:.15s"><img src="https://images.unsplash.com/photo-1490885578174-acda8905c2c6?w=500&q=80" alt="Piña fresca" crossorigin="anonymous"><div class="gallery-overlay"><span>Piña cortada fresca</span></div></div>
+    <div class="gallery-card reveal-scale" style="transition-delay:.2s"><img src="https://images.unsplash.com/photo-1587883012610-e3df17d1c63a?w=500&q=80" alt="Cosecha" crossorigin="anonymous"><div class="gallery-overlay"><span>Proceso de cosecha</span></div></div>
+    <div class="gallery-card reveal-scale" style="transition-delay:.25s"><img src="https://images.unsplash.com/photo-1595412418523-e06d0e78eabc?w=500&q=80" alt="Empaque" crossorigin="anonymous"><div class="gallery-overlay"><span>Área de empaque</span></div></div>
+  </div>
+  <div class="video-box reveal" style="transition-delay:.3s">
+    <img src="https://images.unsplash.com/photo-1550258987-190a2d41a8ba?w=1200&q=60" alt="Video" crossorigin="anonymous">
+    <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="contact-info reveal-left">
+    <div class="section-tag">Contacto</div>
+    <h2>Hablemos de <em style="color:var(--bronze)">negocios</em></h2>
+    <p>¿Interesado en importar piña de la más alta calidad de Veracruz? Contáctenos para cotizaciones, especificaciones o visitas a nuestras instalaciones.</p>
+    <div class="contact-detail"><div class="contact-icon">📍</div><div><h4>Ubicación</h4><p>Av.Vicente Guerrero Norte #524</p><p>Altos 1 Col.Centro.<p>Cd.Isla, Veracruz, México</p></p><p>C.P.95460</p></div></div>
+    <div class="contact-detail"><div class="contact-icon">📧</div><div><h4>Email</h4><a href="mailto:pinasylimonesdelgolfo@hotmail.com">pinasylimonesdelgolfo@hotmail.com</a></div></div>
+    <div class="contact-detail"><div class="contact-icon">📞</div><div><h4>Teléfono</h4><a href="tel:+522836881616">+52 283 688 1616</a></div></div>
+  </div>
+  <div class="contact-form reveal-right">
+    <h3>Envíanos un mensaje</h3>
+    <div class="form-row">
+      <div class="form-group"><label>Nombre</label><input type="text" placeholder="Tu nombre"></div>
+      <div class="form-group"><label>Empresa</label><input type="text" placeholder="Tu empresa"></div>
+    </div>
+    <div class="form-group"><label>Email</label><input type="email" placeholder="tu@email.com"></div>
+    <div class="form-group"><label>Mensaje</label><textarea placeholder="¿En qué podemos ayudarte?"></textarea></div>
+    <button class="submit-btn">Enviar mensaje →</button>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo-row"><img id="footerLogoImg" alt="Logo"><span>Piñas y Limones del Golfo</span></div>
+      <p>SPR de RL de CV — Empresa líder e innovadora en empaque y exportación de piña de alta calidad. Cd.Isla, Veracruz, México.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Navegación</h5>
+      <a href="#hero">Inicio</a><a href="#certifications">Certificaciones</a><a href="#about">Nosotros</a><a href="#process">Empaque</a><a href="#origin">Origen</a><a href="#gallery">Galería</a>
+    </div>
+    <div class="footer-col">
+      <h5>Contacto</h5>
+      <a href="mailto:pinasylimonesdelgolfo@hotmail.com">pinasylimonesdelgolfo@hotmail.com</a>
+      <a href="tel:+522836881616">+52 283 688 1616</a>
+      <a href="https://facebook.com" target="_blank">Facebook</a>
+      <a href="https://instagram.com" target="_blank">Instagram</a>
+      <a href="https://youtube.com" target="_blank">YouTube</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Piñas y Limones del Golfo SPR de RL de CV. Todos los derechos reservados.</span>
+    <div class="footer-socials">
+      <a href="https://facebook.com" target="_blank" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+      <a href="https://instagram.com" target="_blank" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg></a>
+      <a href="https://youtube.com" target="_blank" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<a href="#hero" class="fab-top" id="fabTop">🍍</a>
+
+<script>
+const LOGO_SRC="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAMCAgICAgMCAgIDAwMDBAYEBAQEBAgGBgUGCQgKCgkICQkKDA8MCgsOCwkJDRENDg8QEBEQCgwSExIQEw8QEBD/2wBDAQMDAwQDBAgEBAgQCwkLEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBD/wAARCAB6AGMDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD86F2bhhS341Kgw+3dtB5psCDyyd2Np4Pc1ZUKQJNo56juKCyaKMEbMc9+at23zneOcYBNR2wQMyjOSAQMZ61oQxbBgsFBbPFBBYjjjTJJPOAc0+SNxHv2syL/ABdQD6GptNspNTvrbTYXVJbuVLdHY4VXZgqk/iRXvv7Nnw1XxRrnxD+GvjTTjB5mkPaSJMo8y1vo5h5cinsytnkdQfeuDMcwp5dQlXnry2bXW10m/lf9APnndIysFXbu4/8A1VHOQIwjcqByQOa0NU0PUtO1a40KeF/t1vcPaSQgZbzFYqQPxFW/GHhDVPBd+NE1uMRXxtYbiaIj5ofMXcqNnvtKn/gQrr9tT5lG+rV15rv+KA4m8TALAHjFRlsDbk4IFWbstGDhSRnrjvVWcFgCONw6+taFIqvNtJyOvNVd/JYjqeKsMpUNk9PaqpGQTnv6UDI3A3HBopW696KANW3BaMjAxngelTIMZLntgjHNRxIrBSG/WrKkb1YYBHGT3oEy3bxhlAZj9O9XolIbaMAdeapwuOCeN3Getb3hTTbHXdatdGvtXj0uO7kES3kiF0ic8KXxztzjJHTrz0qZzVOLlLZEnS6T4Lvr7wHd/EPSDn/hH9Sgt7+MDJSOTJSYAfwhlCn/AHhX1j4d8QaRafGGLW7XaknjTwzDeFh/FcQlQ5+rLgn/AHa8i+Dthrfwj+JOq/Cn4naWsdn4msjaOhbfb3SnlJI36MrDOCOnGcEV0nhjwRqtu/it7S8a/Pwru7U6ROQfNezlYSXEDepWEnn29q+IzetTxTmqsrwt7sls41OVLXyqJfL0MKnNJ8kdyx4T8G6DqH7R/jHxvq0UP9m6FcC4AlwIvtLoCSc8YXlua8K+O2qNrvxR8QeJoVuJbXVbrzrW4miZBPGFChl3DleOD6V7J4J1PTb3UvFHjDxtdpa+DrHWLi+mjLc6rOuFjjP95FCj5R94kZqbxZ+0J8PPjToFz4f8d/DbU9MtYt39m6pZW4ma2A+6x2gEADqBkU8PUxODxyqxpOpGMIwbTXuqy2T+J3V2lsu72VGTabkfIVyhdsDOOSQPUVnzHC5B6cDPXFdFr9hZW17Nb6bqC39srYjuFjaPePUqwBHvWDNExlMYAKgYB9/Wvt0+ZXR0oosxIO48ntioChxuJwDzVmSMb1LMBuJwT2FMYqgZAQdpxzTKKZV88L+lFTFwTnzBRQBdtgWwp/hq2ikDIUfKcVShVlwzcDrVpZlRdvb+tAmXoYt6rtIIPPSrkX7hPMBIycg+lU7R2CZJGOMVdgSbUJYbGzhLzTMI41B5JJ4FD03Jeh9geAtT0n47fBew0LV9RhHijw1ldPvA48+1kTmJj32EYVh0OPYGpvhR41v7PwJ8VNVu4vsmuxzTSXUBwTHLHa+WD7jcpNZ/wt+AHwz8I2NtfeKPixdaT4zdA7RWV/BGtrkZEbxP/rPcHFUvH1ne+DvFGqRSSJdweMdGu7Vry1X/AEe9mjhLJJgE7JcDDLzkAEE84/OGsJiatXB0G3BvmSaaWklKSi9nF2v8r23ZyTuneLv+Z1/w88J/Db4M/DCy8efFK2j17VVt45ooblPPS3eUZS3toT8pc5GWIJJz2FcP8ZfFX7R3jrw6+o6r4ct/AXgWfasdpLPBZeeh5VZMkSSsR/CFx7Vb+F3iTVviLqOl67F4M8QeIYPClpDb6bZ2ViZYjeeWBJcO7EJuXAVQTxya4n9pt/jDruv2eu/EPwRq3h/SIx9l0yG9dGXdyXY7WPzt1PHAAGa1wuEvmy+sShKq223NpuPVRpwurPrzW07aa70Zzas01+R4TfNsd0iKvsOAy52keoz2rOaPeAV75HPatm4RQoygDDqR0zWXd4JB+UMDgAV+hGhjzZyrfexwO1Z82HO7uSSR7Vr3aBuG4OMYx0rNaMgnPfpQUV98i8FQf+A0VYEAIy2cn3ooGXUuQU6AH09amCAsvmHPuPWqFt97LKNv9a0IyXYZyAAKBFmHPITAA6Vq6XqF1pE8d7p04jnTOyXA3IfVfQ+/as6IqGVSOOuKuRpCr48zcScoO9JpNWZL1O/+GHiD4caRqy3vxK8CnxFBLJl55byVSpJ5JUHD++a9M+KVl8J9W8MyeIPhJrE2hNFieXR/OlFrcKO8YYny3wTgqcHJHetf4JeFPhFougaHqNz4Wn8bePda81rXT9bJ0vQ9LZR8rSyzhUuD0OATu5AHGa9ztPib4oLTeHtc+PPwZtdYi2JFptl4YfULWzxGCB56EL+QIBOPavzvOM6lh8fz4alNuO6lKaTSdrqmoVHy/wB5xinvFvc7IYBVIqcqlvuf3ttK/knc+ffG/wC0++leENG8C/CKT+w4RaRtcvbpsa2yvMKgjhs5LN1/WvCtZ17WdUu1vtY1S81CZsgyXNw8rHv/ABE4r9HdP8G+HvjjatafFHSfh5rlhDF9in1LwjezefHcbvlZoCg8k9fn5I6ZxXxX+0X+z5rfwV1Ka5tJ57/w81y1usk20XNm5J8tJ1U42uBmOQfK4yOGBFXwtxFlVbESwCp+yr76tS5m/wC/ZO/k0nqurKrZbPDU/aRfNHv1PIJJ2dfMKjAHygetZs8TAbyB7+1Xy/mRoAgAHX61mahKyxPtJ2k4LV+hHCUpn8wA4Kg5AHpzVfy134VyT1xjin/Mqkk89qrkkZZXPT8qCyGSWQSMFwADRVdg5Yk+tFAF63jV5MH2JFXAGD/KOh55qortG33eo5wavW7LIvLBR296APbv2bv2ev8Ahd93rviLxR4stvCHgPwXBHeeJdenXd5Ebk7Yol/ilfa23tx0JIB+vtV8UfAL9nv9lyy+LHwZ+C9ha6l4rvH0vQ7/AMVr9p1LUowSr3iEfNGm1Xb5SmMpjqBXw58N9f8AiDfWV78E/BNxJcWvxHurHTrvTCoIup1mBgcE8oysThh2JzkV9n/tffBy31vxp4f8N+JPi34C+H3gPwH4dt9L0e0vNTNxdyyKim6eK0hDMW8zCfNtJ2dDQQee6J+3R8f/ABvqOk+BNW8J+EvGWi6i0GnN4abQlk+2R5ClA5JcNtz8+flPzGvNfiBNH+zv8dfGGheALSG506zvDDaQXcjv9niYLIIW2MA7R7/L3Hrtz3ruvB3xH8GeCNT0/wCG37IXhXWNW8c6tI9rc+Ob+BBeyRGM+aLG1IPkKEDsGYhuMmpvgHpXg6H4h3nxy1zSdV12zn1228P+HbXUWDvd69dyqks07MxLpErPITkklgMcZrGry1X7CcW018vT1/yFKCnFqRQ8E/GXwv46vLaDWtJs/DHim1dJ9E12wfagnU5WOUHhlOMbXJU5xlSQa9t8F+KE/aa0vUPCHxV8MQWXiVhNpUGtWdsw0rxDaD95JbRykECRABKoByjKGGPmWvEr/wAD6B4x+LPxE+LXi/SSnhTT/Ftzpek6FZIFbxBqom2R6db4+VVwNzt0VTXofxN8H+MZZ/E3xuf45z2918F7e0QafZ6X5Oi6dqzbdmkWK+ZiQIrFJXKglm5JyQPk834Pw+OhKphpclVK9N6+7L135X9qOq6qzOvB4l4R8u8Huv66nyN8V/htq3wh8f618Pddd3udLnxDNjAuLdhuilHsykH65rg9SBAUEblGBwMV9P8AxZ8Fa94p+H2k/FH4r6pdt468Zxf2npsQAtdL8P6Isz5e5ZgSXlct5UKksBzzkCvmC+kU/uw4k2kgN0De/NfUYFYlYamsY06tlzW2btq16sxqcnO/Z7dDKvXMWNq8d896oyTnnYAOew6VavpcbVBAJ9Kz3OWO7r9a6hDCxJzmiiigC6CysepzWjasJFGVPy9Pc1nYjwSDzjjNWYSwjJJxx1oEfR37CHiXwR4T/aQ0bxh4/wBe07TNP0HTtRv7dr+QJHLeLAViiDNwHJYkZxyvBzivFNY8RX/ibxHqvijU5JJrvVr2e/mlkbLl5XLnOe/zV6zpvhi0+K3hnwx4J8GeGVi1/wATa5aadp2yBQ8syW6xyyMw/wCWCZLtnGTk9q7H41fDL4aaP8UNc0r4WeB01rwf8EdDto/GuopqP2X+1r7zFjkkZ2JyfNOzbGAzBXx90GuajiJVYSnyNNNq2mtu3Qm6aujiP2a/iB4Y+H/irxB4g8TazcaZeT+FtT0/RL+G3aYW97cR+WWZV5z5TShT03EZwK2NT+N/g/w7ofwZ0b4d6dd3Fp4FnOva9aXIMYudVNwCwJ6EGBFUMOmfauU0H4D/ABh8ZeOfDnhDR/AUmm3Hjm1GraLHO4it/sMkhVJS7ElI8/KC3zMcAZJFZuq/Dm7+F+qanp/xT0y8jbT9Qn0yO2s2/dahcQttl8u5xsMSHgsuTk445xtKfLHma+XUD36//ai+Fg+Nfw98V+F/BOrweBPBgvb8aVceWbo6tfGaSa66hJGjlkj28gMsQHGTXPSftH+A7j4Sav8ACjWPCuuPat4ti8SwmOWI/wBrrHG2Yb0kgoXmImYx54AQYwCOL8Jar4G8Z3cHh6++ENnp2nO6wyarpt/MLqzyOXAkYrKQATsIye3UVzGs/BL4kSfFS6+FnhfRrrXb/wC0mKwngTbFex7FdHV2IRco6EgtwWA6kVy0cdGpWeHnFxna9nZ3W19G9tLp66jt1PTv2hfGXiTx78J/DOpafoWp2HgnTNQuLuyu9XVYrjUb28cCQwojMDDH5YGSeWLYwMKPme8mIXAwSBnjvXu3xN+IPjHxr8AfDfge2+FGt6XpHwquDpviDWJMywC9BdBG5CgRkM7ZUk8kZ7V5HqPw38aWWr6Lo2raNJplx4hsE1SyW6OHNm27bMyfeUMFJUEAsMEA5FRgK2KnSnUxsVB80rL+6naLer1aV369DWqqcH7jurL7+px0xJY5br1AqJ1HqfpXX+MPDOjeGVisrdr6S8IUs90oiLf3sRYyq9MEkk/SuRdCzHovb8K7KdRVY80djPcaIyeRyDRU6sVUD0orQY5Cpbk4P0xVmBk24GPcCqZUbiD/ADq9plneXcxhsbK5unOCVhjaQ/kM0N2FsfSP7KWr634J8OfEj43W+m6lfnwj4fk0LQ5IImlWy1LUg0ayrg/IwUdRz81dJ8EX8PeBvhHc6B8a/D/i/wAO2nifx1pGo61qGo6JdfYr7TYUcxB5dvASdzM4IJbaoAOSK5b4Z/EP9pT4c+A18H/B3wfN4XN9IZtU1eGFVuNScMTEzmYlVMYO1WUZA6bcnPO+NZf2ov7C1K8+IfjjxBd6Xq/l2mopea99rSZZJAArx7z/ABYPTjtXO8TQi+XnV+10Z+0p3smj3fxL+2/8MbL4weNfiJ4c0jUpV8PaMNH+HdkyfuLm4RDbx3Ny+QY4oYi7wxAdXZid5yMf4hfEDwH8Rbf4feHtO8VReM/DnhTSRcy2sweJrrXbpd97NdI4Ty404jihQkNsHOAxPhSfAAXd1qQtPGsE1lpcl1bXM/2AxuLmCWNHjCySKpH75SG34xkYzXMyeHdX8M6/omm6NqwluNdtoJICqhFPmzPEiuCSp5TJ6jmsVjaNeLjRnr6PT7xKaqaQep6bodnp3nX+h+F5ZNLuIZT588+1obWPcG+0TynKr5aFguPnJC8da9/vf2iPg/p3iX4W+E/CHjC0g0jw7oOp69e6jc7/ALLPrskJ/s+2uCFLAJJDA78EAhB2r588WfCTWRp13LrPxQnbwnoS3ratdros0cEFxbTRwukEQYC4JllABJQgAkgDGcXUPgBqmk+KfCXhO48UWUh8Yao+nWdwkD7UTELRzspIPzJOh2cEYIJ715GExuBVb28qt5Wl0l0V5XbS1SV7bpPrdHUsNVirNf0z2vVfiX8Fo/D/AIN8DaT42sb7w9b6dGLz7bLcKdS1aaYXN7cX0BQLDG08cQdyztJHFGihAztXg37SnxUtPiL8YPEfiPwddSQ6Te3cV15sZZGublYlWSXcfm8sOHEScKke1QorUk/Z4STUotJbx7FBdahqj6Lo0U+mMTe3yQLM6SGOV1gTEkah8tktyAAcedWHg/T7ywt7y58caTp7SLukivLe5UxnJG3ekbKeR1zivVo5nhMSm6Ur7dJdb26eTXqmnqKdKVP4kc3M8kzGa4leSV+Xd2LM31J5qB1BIA4rqPEfgm/0OD7bDq+iataEZW40y/Sdf++eHGO+Vrk2fbgDP0rsp1IVY80HdEDvNI4GOKKi3f5xRWgExYBueOeKu22qXljtNle3EBA6xysmPyNUx/rWHuaevTHvSaT3Fa5oSa9q0yFZ9Wv3yc4a5dgffrVBbu4EwlM8gdWDKS5OCDkGohxjFMh5Jz/nihRS2QWSOzk+LvxHvLyS/ufFc00ksbwuJLaBo3VnDtujKbCSyqSxGSQOeKrav448WavplrpOp6q09taMGgTyIkaIhiwCuqhgAWYgZwM9KwLMAqMjPDU6X/Vqf9uso4ajCzjBK3khKEVsjvZfjl8Xbm+tb268cXcklpHLGoaCExuJQokMqbNkzOFXc0gYnaMnipF+OHxTgh2f8JtdO4vX1JJJIIJJI7pipaRJGQshJReFIHygYxXB5Plj3qNeVbPvWH9m4Lb2MP8AwGP+Xmbe1qfzP7zd0H4leOvBul32j+FvEt1p9pqLtLPHEqH52UozoWUmJypKlkKkg4zWNH4j1qK2j05tSmltoVCxxykSLGvooYHaPpVCcny35qsxOc98VusPRjJzUFd7uyu/XuQ5NqzZalm2JnavPAPeqxkDHpzTGJweaae30rYRLlTzg0VGCfWigD//2Q==";
+document.getElementById('navLogoImg').src=LOGO_SRC;
+// document.getElementById('heroLogoImg').src=LOGO_SRC;
+document.getElementById('footerLogoImg').src=LOGO_SRC;
+
+const nav=document.getElementById('navbar');
+const fab=document.getElementById('fabTop');
+window.addEventListener('scroll',()=>{
+  nav.classList.toggle('scrolled',window.scrollY>60);
+  fab.classList.toggle('visible',window.scrollY>400);
+});
+
+const toggle=document.getElementById('navToggle');
+const links=document.getElementById('navLinks');
+toggle.addEventListener('click',()=>{toggle.classList.toggle('active');links.classList.toggle('open')});
+links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{toggle.classList.remove('active');links.classList.remove('open')}));
+
+const revealEls=document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.reveal-scale');
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
+},{threshold:.1,rootMargin:'0px 0px -30px 0px'});
+revealEls.forEach(el=>obs.observe(el));
+
+let counted=false;
+const statsEl=document.getElementById('stats');
+new IntersectionObserver(entries=>{
+  if(entries[0].isIntersecting&&!counted){
+    counted=true;
+    document.querySelectorAll('.stat-number').forEach(el=>{
+      el.classList.add('visible');
+      const target=+el.dataset.target;
+      const suffix=el.dataset.suffix||'';
+      const dur=2000,step=target/(dur/16);
+      let cur=0;
+      const t=setInterval(()=>{
+        cur+=step;if(cur>=target){cur=target;clearInterval(t)}
+        el.textContent=Math.floor(cur)+suffix;
+      },16);
+    });
+  }
+},{threshold:.4}).observe(statsEl);
+
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    e.preventDefault();
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t)t.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+});
+</script>
+</body>
+</html>
